@@ -1,24 +1,28 @@
-//
-//  ContentView.swift
-//  Finacebynanda
-//
-//  Created by Thiago Tome on 15/05/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+        TabView {
+            DashboardView()
+                .tabItem {
+                    Label("Início", systemImage: "house.fill")
+                }
 
-#Preview {
-    ContentView()
+            ExpensesView()
+                .tabItem {
+                    Label("Gastos", systemImage: "list.bullet.rectangle")
+                }
+
+            SimulationView()
+                .tabItem {
+                    Label("Simulação", systemImage: "chart.line.uptrend.xyaxis")
+                }
+
+            SettingsView()
+                .tabItem {
+                    Label("Ajustes", systemImage: "gearshape.fill")
+                }
+        }
+        .tint(.primaryPink)
+    }
 }

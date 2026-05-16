@@ -1,17 +1,13 @@
-//
-//  FinacebynandaApp.swift
-//  Finacebynanda
-//
-//  Created by Thiago Tome on 15/05/26.
-//
-
 import SwiftUI
 
 @main
 struct FinacebynandaApp: App {
+    @State private var viewModel = FinanceViewModel()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(viewModel)
         }
     }
 }
